@@ -20,6 +20,55 @@ function escHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+function resizeImageFileToDataUrl(file, options = {}) {
+  const { maxWidth = 1280, maxHeight = 1280, quality = 0.82 } = options;
+
+  return new Promise((resolve, reject) => {
+    if (!file || !file.type.startsWith('image/')) {
+      reject(new Error('Selecciona una imagen válida.'));
+      return;
+    }
+
+    const imageUrl = URL.createObjectURL(file);
+    const image = new Image();
+
+    image.onload = () => {
+      let { width, height } = image;
+      if (!width || !height) {
+        URL.revokeObjectURL(imageUrl);
+        reject(new Error('No se pudo procesar la imagen.'));
+        return;
+      }
+
+      const ratio = Math.min(maxWidth / width, maxHeight / height, 1);
+      width = Math.round(width * ratio);
+      height = Math.round(height * ratio);
+
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        URL.revokeObjectURL(imageUrl);
+        reject(new Error('No se pudo preparar la imagen.'));
+        return;
+      }
+
+      ctx.drawImage(image, 0, 0, width, height);
+      const dataUrl = canvas.toDataURL('image/jpeg', quality);
+      URL.revokeObjectURL(imageUrl);
+      resolve(dataUrl);
+    };
+
+    image.onerror = () => {
+      URL.revokeObjectURL(imageUrl);
+      reject(new Error('No se pudo leer la imagen seleccionada.'));
+    };
+
+    image.src = imageUrl;
+  });
+}
+
 // cargar pantalla
 function hydrateConfig(user) {
   if (!user) return;
@@ -185,14 +234,17 @@ document.getElementById('editProfilePhoto')?.addEventListener('change', e => {
     return;
   }
 
-  const reader = new FileReader();
-  reader.onload = () => {
-    draftProfilePhoto = String(reader.result || '');
-    const preview = document.getElementById('profilePhotoPreview');
-    preview.src = draftProfilePhoto;
-    preview.removeAttribute('hidden');
-  };
-  reader.readAsDataURL(file);
+  resizeImageFileToDataUrl(file)
+    .then(dataUrl => {
+      draftProfilePhoto = dataUrl;
+      const preview = document.getElementById('profilePhotoPreview');
+      preview.src = draftProfilePhoto;
+      preview.removeAttribute('hidden');
+    })
+    .catch(error => {
+      alert(error.message || 'No se pudo procesar la imagen.');
+      e.target.value = '';
+    });
 });
 
 document.getElementById('formProfile')?.addEventListener('submit', async e => {
@@ -209,12 +261,19 @@ document.getElementById('formProfile')?.addEventListener('submit', async e => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ first_name, last_name, profile_photo: draftProfilePhoto })
     });
-    if (!res.ok) throw new Error();
+    if (!res.ok) {
+      let message = 'Error al guardar el perfil.';
+      try {
+        const data = await res.json();
+        if (data && data.message) message = data.message;
+      } catch (_) {}
+      throw new Error(message);
+    }
     const { user: updated } = await res.json();
     saveCurrentUser(updated);
     hydrateConfig(updated);
     closeModal('modalProfile');
-  } catch { alert('Error al guardar el perfil.'); }
+  } catch (error) { alert(error.message || 'Error al guardar el perfil.'); }
 });
 
 // editar comercio

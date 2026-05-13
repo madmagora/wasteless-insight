@@ -121,10 +121,48 @@
 
   function fileToDataUrl(file) {
     return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(String(reader.result || ''));
-      reader.onerror = () => reject(new Error('No se pudo leer la imagen seleccionada.'));
-      reader.readAsDataURL(file);
+      if (!file || !file.type.startsWith('image/')) {
+        reject(new Error('Selecciona una imagen válida.'));
+        return;
+      }
+
+      const imageUrl = URL.createObjectURL(file);
+      const image = new Image();
+
+      image.onload = () => {
+        let { width, height } = image;
+        if (!width || !height) {
+          URL.revokeObjectURL(imageUrl);
+          reject(new Error('No se pudo procesar la imagen.'));
+          return;
+        }
+
+        const ratio = Math.min(1280 / width, 1280 / height, 1);
+        width = Math.round(width * ratio);
+        height = Math.round(height * ratio);
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          URL.revokeObjectURL(imageUrl);
+          reject(new Error('No se pudo preparar la imagen.'));
+          return;
+        }
+
+        ctx.drawImage(image, 0, 0, width, height);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+        URL.revokeObjectURL(imageUrl);
+        resolve(dataUrl);
+      };
+
+      image.onerror = () => {
+        URL.revokeObjectURL(imageUrl);
+        reject(new Error('No se pudo leer la imagen seleccionada.'));
+      };
+
+      image.src = imageUrl;
     });
   }
 
