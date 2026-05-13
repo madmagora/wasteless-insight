@@ -188,9 +188,19 @@
           <input type="date" id="invwExpiry" class="cfg-modal-input" required />
         </label>
 
+        <div class="invw-scan-box">
+          <div class="invw-camera" id="invwExpiryViewport">Apunta a la fecha de caducidad</div>
+          <p class="invw-status" id="invwExpiryStatus">Esperando cámara...</p>
+          <div class="invw-row-actions">
+            <button type="button" class="invw-btn invw-btn-ghost" id="invwStartExpiryScan">Iniciar cámara</button>
+            <button type="button" class="invw-btn invw-btn-ghost" id="invwStopExpiryScan">Detener</button>
+          </div>
+          <button type="button" class="invw-btn invw-btn-photo" id="invwCaptureExpiryBtn">Capturar y leer fecha</button>
+        </div>
+
         <input type="file" id="invwLabelPhoto" accept="image/*" capture="environment" hidden />
-        <button type="button" class="invw-btn invw-btn-photo" id="invwPhotoBtn">Fotografiar etiqueta</button>
-        <p class="invw-hint">La IA extrae la fecha automáticamente</p>
+        <button type="button" class="invw-btn invw-btn-photo" id="invwPhotoBtn">Leer fecha desde foto</button>
+        <p class="invw-hint">La IA extrae la fecha automáticamente desde cámara o imagen</p>
 
         <div class="invw-qty-wrap">
           <p class="invw-qty-title">Cantidad</p>

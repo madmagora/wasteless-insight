@@ -1517,6 +1517,7 @@
     quantity: 12,
     unit: 'ud',
     scannerActive: false,
+    expiryCameraActive: false,
     scannerReady: false,
     lastDetectedCode: '',
     lastDetectedAt: 0,
@@ -1524,6 +1525,7 @@
   };
 
   let barcodeDetectedHandler = null;
+  let expiryVideoStream = null;
 
   let summaryChartInstance = null;
   const reportChartInstances = {};
@@ -2578,6 +2580,11 @@
       manualEntry: document.getElementById('invwManualEntry'),
       toStep2: document.getElementById('invwToStep2'),
       expiryInput: document.getElementById('invwExpiry'),
+      expiryViewport: document.getElementById('invwExpiryViewport'),
+      expiryStatus: document.getElementById('invwExpiryStatus'),
+      startExpiryScan: document.getElementById('invwStartExpiryScan'),
+      stopExpiryScan: document.getElementById('invwStopExpiryScan'),
+      captureExpiryBtn: document.getElementById('invwCaptureExpiryBtn'),
       photoBtn: document.getElementById('invwPhotoBtn'),
       photoInput: document.getElementById('invwLabelPhoto'),
       qtyMinus: document.getElementById('invwQtyMinus'),
@@ -2598,6 +2605,11 @@
 
   function setInvWizardStatus(message) {
     const statusEl = document.getElementById('invwScanStatus');
+    if (statusEl) statusEl.textContent = message;
+  }
+
+  function setInvExpiryStatus(message) {
+    const statusEl = document.getElementById('invwExpiryStatus');
     if (statusEl) statusEl.textContent = message;
   }
 
@@ -2889,7 +2901,7 @@
     const { photoBtn, expiryInput } = getInvWizardElements();
     if (photoBtn) {
       photoBtn.disabled = true;
-      photoBtn.textContent = 'Leyendo etiqueta...';
+      photoBtn.textContent = 'Leyendo fecha...';
     }
 
     try {
@@ -2897,19 +2909,115 @@
       const text = result?.data?.text || '';
       const detectedDate = extractExpiryDateFromText(text);
       if (!detectedDate) {
+        setInvExpiryStatus('No se detectó una fecha válida. Prueba otra captura o introduce la fecha manualmente.');
         alert('No se detectó una fecha válida. Puedes introducirla manualmente.');
         return;
       }
       mobileRegisterState.expiryDate = detectedDate;
       if (expiryInput) expiryInput.value = detectedDate;
+      setInvExpiryStatus(`Fecha detectada: ${formatDateEs(detectedDate)}`);
       renderInvWizardStep();
     } catch (_) {
+      setInvExpiryStatus('Error al leer la imagen. Puedes intentarlo de nuevo.');
       alert('Error al procesar la imagen. Introduce la fecha manualmente.');
     } finally {
       mobileRegisterState.ocrBusy = false;
       if (photoBtn) {
         photoBtn.disabled = false;
-        photoBtn.textContent = 'Fotografiar etiqueta';
+        photoBtn.textContent = 'Leer fecha desde foto';
+      }
+    }
+  }
+
+  function stopExpiryCamera() {
+    const { expiryViewport } = getInvWizardElements();
+    if (expiryVideoStream) {
+      expiryVideoStream.getTracks().forEach(track => track.stop());
+      expiryVideoStream = null;
+    }
+    mobileRegisterState.expiryCameraActive = false;
+    if (expiryViewport) {
+      expiryViewport.innerHTML = '';
+      expiryViewport.textContent = 'Apunta a la fecha de caducidad';
+    }
+    setInvExpiryStatus('Cámara detenida.');
+  }
+
+  async function startExpiryCamera() {
+    const { expiryViewport } = getInvWizardElements();
+    if (!expiryViewport || mobileRegisterState.expiryCameraActive) return;
+
+    if (!isSecureCameraContext()) {
+      setInvExpiryStatus('La cámara en directo requiere HTTPS o localhost. Usa "Leer fecha desde foto" o escribe la fecha manualmente.');
+      return;
+    }
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setInvExpiryStatus('Tu navegador no soporta cámara en directo. Usa foto o entrada manual.');
+      return;
+    }
+
+    try {
+      setInvExpiryStatus('Iniciando cámara...');
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: { ideal: 'environment' }
+        },
+        audio: false
+      });
+
+      expiryVideoStream = stream;
+      expiryViewport.innerHTML = '';
+      const video = document.createElement('video');
+      video.setAttribute('playsinline', 'true');
+      video.autoplay = true;
+      video.muted = true;
+      video.srcObject = stream;
+      expiryViewport.appendChild(video);
+      await video.play();
+
+      mobileRegisterState.expiryCameraActive = true;
+      setInvExpiryStatus('Cámara lista. Centra la fecha y pulsa "Capturar y leer fecha".');
+    } catch (_) {
+      stopExpiryCamera();
+      setInvExpiryStatus('No se pudo acceder a la cámara. Revisa permisos o usa foto.');
+    }
+  }
+
+  async function captureExpiryFromCamera() {
+    if (mobileRegisterState.ocrBusy) return;
+    const { expiryViewport, captureExpiryBtn } = getInvWizardElements();
+    const video = expiryViewport ? expiryViewport.querySelector('video') : null;
+    if (!video) {
+      setInvExpiryStatus('Primero inicia la cámara para capturar la etiqueta.');
+      return;
+    }
+
+    if (captureExpiryBtn) {
+      captureExpiryBtn.disabled = true;
+      captureExpiryBtn.textContent = 'Leyendo fecha...';
+    }
+
+    try {
+      const width = video.videoWidth || 1280;
+      const height = video.videoHeight || 720;
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('No se pudo preparar la captura.');
+      ctx.drawImage(video, 0, 0, width, height);
+
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.92));
+      if (!blob) throw new Error('No se pudo capturar la imagen.');
+
+      await detectExpiryFromPhoto(blob);
+    } catch (_) {
+      setInvExpiryStatus('Error al capturar la imagen. Inténtalo de nuevo.');
+    } finally {
+      if (captureExpiryBtn) {
+        captureExpiryBtn.disabled = false;
+        captureExpiryBtn.textContent = 'Capturar y leer fecha';
       }
     }
   }
@@ -2922,6 +3030,7 @@
     mobileRegisterState.expiryDate = '';
     mobileRegisterState.quantity = 12;
     mobileRegisterState.unit = 'ud';
+    mobileRegisterState.expiryCameraActive = false;
     mobileRegisterState.lastDetectedCode = '';
     mobileRegisterState.lastDetectedAt = 0;
     mobileRegisterState.ocrBusy = false;
@@ -2946,6 +3055,7 @@
   function closeInvMobileWizard() {
     const { modal } = getInvWizardElements();
     stopBarcodeScanner();
+    stopExpiryCamera();
     if (modal) modal.hidden = true;
   }
 
@@ -2995,6 +3105,9 @@
       manualEntry,
       toStep2,
       expiryInput,
+      startExpiryScan,
+      stopExpiryScan,
+      captureExpiryBtn,
       photoBtn,
       photoInput,
       qtyMinus,
@@ -3017,7 +3130,10 @@
         }
         mobileRegisterState.step = Math.max(1, mobileRegisterState.step - 1);
         renderInvWizardStep();
-        if (mobileRegisterState.step === 1) startBarcodeScanner();
+        if (mobileRegisterState.step === 1) {
+          stopExpiryCamera();
+          startBarcodeScanner();
+        }
       });
     }
 
@@ -3027,6 +3143,9 @@
 
     if (startScan) startScan.addEventListener('click', startBarcodeScanner);
     if (stopScan) stopScan.addEventListener('click', stopBarcodeScanner);
+    if (startExpiryScan) startExpiryScan.addEventListener('click', startExpiryCamera);
+    if (stopExpiryScan) stopExpiryScan.addEventListener('click', stopExpiryCamera);
+    if (captureExpiryBtn) captureExpiryBtn.addEventListener('click', captureExpiryFromCamera);
 
     if (barcodePhotoBtn && barcodePhotoInput) {
       barcodePhotoBtn.addEventListener('click', () => barcodePhotoInput.click());
@@ -3065,6 +3184,11 @@
         stopBarcodeScanner();
         mobileRegisterState.step = 2;
         renderInvWizardStep();
+        if (isSecureCameraContext()) {
+          startExpiryCamera();
+        } else {
+          setInvExpiryStatus('En esta conexión la cámara en directo puede no funcionar. Usa "Leer fecha desde foto" o introduce la fecha manualmente.');
+        }
       });
     }
 
@@ -3112,6 +3236,7 @@
           alert('Introduce la fecha de caducidad para continuar.');
           return;
         }
+        stopExpiryCamera();
         mobileRegisterState.step = 3;
         renderInvWizardStep();
       });
@@ -3131,6 +3256,9 @@
       editBack.addEventListener('click', () => {
         mobileRegisterState.step = 2;
         renderInvWizardStep();
+        if (isSecureCameraContext()) {
+          startExpiryCamera();
+        }
       });
     }
   }
