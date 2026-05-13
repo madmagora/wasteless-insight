@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WasteLess Insight - Producto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="home-page">
+  <div class="home-desktop">
+    <aside class="home-sidebar">
+      <div class="home-brand">
+        <img src="img/logo2.png" alt="WasteLess Insight" class="home-brand-logo" />
+        <button type="button" class="home-menu-toggle" id="menuToggle" aria-label="Colapsar o expandir menu" aria-expanded="true">☰</button>
+      </div>
+      <nav class="home-nav" aria-label="Menu principal">
+        <a href="home.html" class="home-nav-link"><span class="home-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 11.5L12 4l9 7.5"/><path d="M5.5 10.5V20h13V10.5"/></svg></span><span class="home-nav-label">Inicio</span></a>
+        <a href="alertas.html" class="home-nav-link"><span class="home-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M18 8a6 6 0 10-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14 18 8z"/><path d="M10 18a2 2 0 004 0"/></svg></span><span class="home-nav-label">Alertas</span></a>
+        <a href="inventario.html" class="home-nav-link active"><span class="home-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3.5 8.5h17v11h-17z"/><path d="M3.5 8.5l3-4h11l3 4"/></svg></span><span class="home-nav-label">Inventario</span></a>
+        <a href="informes.html" class="home-nav-link"><span class="home-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V11"/><path d="M10 20V7"/><path d="M16 20V13"/><path d="M22 20V4"/></svg></span><span class="home-nav-label">Informes</span></a>
+        <a href="configuracion.html" class="home-nav-link"><span class="home-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span class="home-nav-label">Configuración</span></a>
+      </nav>
+      <div class="home-sidebar-user">
+        <div class="home-sidebar-avatar" id="sidebarAvatar">U</div>
+        <div class="home-sidebar-user-info">
+          <span class="home-sidebar-user-name" id="sidebarUserName">Usuario</span>
+          <a href="login.html" class="home-sidebar-logout" id="sidebarLogout">Cerrar sesión</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="home-main pd-main">
+      <p class="pd-back-link"><a href="inventario.html">← Inventario</a></p>
+      <div class="pd-title-row">
+        <div class="pd-photo-wrap"><img id="pdImageDesktop" class="pd-photo" alt="Imagen del producto" /></div>
+        <h1 class="pd-title" id="detailProductNameDesktop">Producto</h1>
+        <button type="button" class="pd-edit-name" id="pdEditDesktop" aria-label="Editar producto">✎</button>
+        <div class="pd-warning pd-warning-inline" id="pdExpiryWarningDesktop" hidden>
+          <span class="pd-warning-icon" aria-hidden="true">⚠</span>
+          <span class="pd-warning-text">Proximo a caducar</span>
+          <button type="button" class="pd-warning-close" data-close-warning="desktop" aria-label="Ocultar alerta">✕</button>
+        </div>
+      </div>
+
+      <div class="pd-grid">
+        <section>
+          <div class="pd-info-card">
+            <div class="pd-info-row"><span>Categoría</span><strong id="pdCategoryDesktop">-</strong></div>
+            <div class="pd-info-row"><span>Cantidad</span><strong id="pdQuantityDesktop">-</strong></div>
+            <div class="pd-info-row"><span>Fecha caducidad</span><strong id="pdExpiryDesktop">-</strong></div>
+            <div class="pd-info-row"><span>Registrado por</span><strong id="pdRegisteredDesktop">-</strong></div>
+          </div>
+          <div class="pd-actions">
+            <button type="button" class="inv-btn" id="pdRetiredDesktop">Marcar como retirado</button>
+            <button type="button" class="inv-btn" id="pdSoldDesktop">Marcar como vendido</button>
+            <button type="button" class="inv-btn" id="pdOfferDesktop">Poner en oferta</button>
+          </div>
+          <button type="button" class="pd-delete" id="pdDeleteDesktop">Eliminar producto</button>
+        </section>
+
+        <section class="pd-impact-panel">
+          <p class="pd-category-trend" id="pdCategoryTrendDesktop"></p>
+          <h2 class="pd-impact-title">Impacto generado si se desperdicia</h2>
+          <div class="pd-impact-kpis pd-impact-kpis-primary">
+            <article class="pd-impact-card pd-impact-card-co2">
+              <span class="pd-impact-icon" aria-hidden="true">
+                <i class="fa-solid fa-smog"></i>
+              </span>
+              <strong id="pdCo2Desktop">0.0</strong>
+              <span>kg CO2</span>
+            </article>
+            <article class="pd-impact-card pd-impact-card-water">
+              <span class="pd-impact-icon" aria-hidden="true">
+                <i class="fa-solid fa-droplet"></i>
+              </span>
+              <strong id="pdWaterDesktop">0</strong>
+              <span>L agua</span>
+            </article>
+            <article class="pd-impact-card pd-impact-card-eur">
+              <span class="pd-impact-icon" aria-hidden="true">
+                <i class="fa-light fa-solid fa-euro-sign"></i>
+              </span>
+              <strong id="pdEurDesktop">0</strong>
+              <span>EUR</span>
+            </article>
+          </div>
+          <p class="pd-equivalent">Equivale a</p>
+          <div class="pd-impact-kpis pd-impact-kpis-secondary">
+            <article class="pd-impact-card pd-impact-card-km">
+              <span class="pd-impact-icon" aria-hidden="true">
+                <i class="fa-solid fa-car"></i>
+              </span>
+              <strong id="pdKmDesktop">0.0</strong>
+              <span>km en coche</span>
+            </article>
+            <article class="pd-impact-card pd-impact-card-showers">
+              <span class="pd-impact-icon" aria-hidden="true">
+                <i class="fa-thin fa-solid fa-shower"></i>
+              </span>
+              <strong id="pdShowersDesktop">0</strong>
+              <span>duchas</span>
+            </article>
+            <article class="pd-impact-card pd-impact-card-floor">
+              <span class="pd-impact-icon" aria-hidden="true">
+                <i class="fa-solid fa-sun-plant-wilt"></i>
+              </span>
+              <strong id="pdFloorDesktop">0.0</strong>
+              <span>m suelo</span>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="home-mobile">
+    <header class="mobile-header pd-mobile-header">
+      <a href="inventario.html" class="pd-mobile-back" aria-label="Volver a inventario">←</a>
+      <div class="pd-photo-wrap pd-photo-wrap-mobile"><img id="pdImageMobile" class="pd-photo" alt="Imagen del producto" /></div>
+      <div class="pd-mobile-title-row">
+        <h1 id="detailProductNameMobile">Producto</h1>
+        <button type="button" class="pd-edit-name" id="pdEditMobile" aria-label="Editar producto">✎</button>
+      </div>
+    </header>
+
+    <section class="mobile-section pd-mobile-section">
+      <div class="pd-warning" id="pdExpiryWarningMobile" hidden>
+        <span class="pd-warning-icon" aria-hidden="true">⚠</span>
+        <span class="pd-warning-text">Proximo a caducar</span>
+        <button type="button" class="pd-warning-close" data-close-warning="mobile" aria-label="Ocultar alerta">✕</button>
+      </div>
+      <div class="pd-info-card">
+        <div class="pd-info-row"><span>Categoría</span><strong id="pdCategoryMobile">-</strong></div>
+        <div class="pd-info-row"><span>Cantidad</span><strong id="pdQuantityMobile">-</strong></div>
+        <div class="pd-info-row"><span>Fecha caducidad</span><strong id="pdExpiryMobile">-</strong></div>
+        <div class="pd-info-row"><span>Registrado por</span><strong id="pdRegisteredMobile">-</strong></div>
+      </div>
+
+      <section class="pd-impact-panel">
+        <p class="pd-category-trend" id="pdCategoryTrendMobile"></p>
+        <h2 class="pd-impact-title">Impacto generado si se desperdicia</h2>
+        <div class="pd-impact-kpis pd-impact-kpis-primary pd-impact-kpis-mobile">
+          <article class="pd-impact-card pd-impact-card-co2">
+            <span class="pd-impact-icon" aria-hidden="true">
+              <i class="fa-solid fa-smog"></i>
+            </span>
+            <strong id="pdCo2Mobile">0.0</strong>
+            <span>kg CO2</span>
+          </article>
+          <article class="pd-impact-card pd-impact-card-water">
+            <span class="pd-impact-icon" aria-hidden="true">
+              <i class="fa-solid fa-droplet"></i>
+            </span>
+            <strong id="pdWaterMobile">0</strong>
+            <span>L agua</span>
+          </article>
+          <article class="pd-impact-card pd-impact-card-eur">
+            <span class="pd-impact-icon" aria-hidden="true">
+              <i class="fa-light fa-solid fa-euro-sign"></i>
+            </span>
+            <strong id="pdEurMobile">0</strong>
+            <span>EUR</span>
+          </article>
+        </div>
+        <p class="pd-equivalent" id="pdEquivalentMobile">Equivale a 0 km en coche</p>
+      </section>
+
+      <button type="button" class="inv-btn pd-mobile-btn" id="pdRetiredMobile">Marcar como retirado</button>
+      <button type="button" class="inv-btn pd-mobile-btn" id="pdSoldMobile">Marcar como vendido</button>
+      <button type="button" class="inv-btn pd-mobile-btn" id="pdOfferMobile">Poner en oferta</button>
+      <button type="button" class="pd-delete" id="pdDeleteMobile">Eliminar producto</button>
+    </section>
+
+    <nav class="mobile-bottom-nav" aria-label="Navegacion inferior">
+      <a href="home.html"><span class="mob-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 11.5L12 4l9 7.5"/><path d="M5.5 10.5V20h13V10.5"/></svg></span><span class="mob-nav-label">Inicio</span></a>
+      <a href="alertas.html"><span class="mob-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M18 8a6 6 0 10-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14 18 8z"/><path d="M10 18a2 2 0 004 0"/></svg></span><span class="mob-nav-label">Alertas</span></a>
+      <a href="inventario.html" class="active"><span class="mob-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3.5 8.5h17v11h-17z"/><path d="M3.5 8.5l3-4h11l3 4"/></svg></span><span class="mob-nav-label">Inventario</span></a>
+      <a href="informes.html"><span class="mob-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V11"/><path d="M10 20V7"/><path d="M16 20V13"/><path d="M22 20V4"/></svg></span><span class="mob-nav-label">Informes</span></a>
+      <a href="configuracion.html"><span class="mob-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span class="mob-nav-label">Ajustes</span></a>
+    </nav>
+  </div>
+
+  <div class="cfg-modal" id="pdEditModal" hidden role="dialog" aria-modal="true" aria-labelledby="pdEditModalTitle">
+    <div class="cfg-modal-box">
+      <div class="cfg-modal-header">
+        <h3 id="pdEditModalTitle">Editar producto</h3>
+        <button class="cfg-modal-close" type="button" aria-label="Cerrar" data-close-pd-edit>✕</button>
+      </div>
+      <form id="pdEditForm" class="cfg-modal-form">
+        <label class="cfg-modal-label">Nombre<input type="text" id="pdEditName" class="cfg-modal-input" required /></label>
+        <label class="cfg-modal-label">Categoría
+          <select id="pdEditCategory" class="cfg-modal-input" required>
+            <option value="">Selecciona categoría</option>
+          </select>
+        </label>
+        <label class="cfg-modal-label">Cantidad<input type="number" id="pdEditQuantity" class="cfg-modal-input" min="0" required /></label>
+        <label class="cfg-modal-label">Fecha de caducidad<input type="date" id="pdEditExpiry" class="cfg-modal-input" required /></label>
+        <label class="cfg-modal-label">URL imagen (opcional)<input type="url" id="pdEditImageUrl" class="cfg-modal-input" placeholder="https://..." /></label>
+        <label class="cfg-modal-label">Subir imagen (opcional)<input type="file" id="pdEditImageFile" class="cfg-modal-input" accept="image/*" /></label>
+        <div class="cfg-modal-actions">
+          <button type="button" class="cfg-modal-cancel" data-close-pd-edit>Cancelar</button>
+          <button type="submit" class="cfg-modal-save">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="cfg-modal" id="pdOfferModal" hidden role="dialog" aria-modal="true" aria-labelledby="pdOfferModalTitle">
+    <div class="cfg-modal-box">
+      <div class="cfg-modal-header">
+        <h3 id="pdOfferModalTitle">Poner en oferta</h3>
+        <button class="cfg-modal-close" type="button" aria-label="Cerrar" data-close-pd-offer>✕</button>
+      </div>
+      <form id="pdOfferForm" class="cfg-modal-form">
+        <p class="pd-offer-note" id="pdOfferSuggestionText">Selecciona una recomendación o escribe tu propia oferta.</p>
+        <input type="hidden" id="pdOfferPreset" value="" />
+        <div class="pd-offer-options" id="pdOfferOptions"></div>
+        <label class="cfg-modal-label">Otra oferta (opcional)
+          <input type="text" id="pdOfferCustom" class="cfg-modal-input" placeholder="Ej. 2a unidad al 50%" />
+        </label>
+        <div class="cfg-modal-actions">
+          <button type="button" class="cfg-modal-cancel" data-close-pd-offer>Cancelar</button>
+          <button type="submit" class="cfg-modal-save">Guardar oferta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- modal de confirmacion reutilizable -->
+  <div class="cfg-modal confirm-modal" id="confirmModal" hidden role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="cfg-modal-box confirm-modal-box">
+      <h3 class="confirm-modal-title" id="confirmModalTitle">¿Confirmar acción?</h3>
+      <p class="confirm-modal-message" id="confirmModalMessage"></p>
+      <div class="cfg-modal-actions confirm-modal-actions">
+        <button type="button" class="cfg-modal-cancel" id="confirmModalCancel">Cancelar</button>
+        <button type="button" class="cfg-modal-save confirm-modal-confirm" id="confirmModalConfirm">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/inventory.js"></script>
+</body>
+</html>

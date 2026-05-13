@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WasteLess Insight - Informes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="home-page">
+  <div class="home-desktop">
+    <aside class="home-sidebar">
+      <div class="home-brand">
+        <img src="img/logo2.png" alt="WasteLess Insight" class="home-brand-logo" />
+        <button type="button" class="home-menu-toggle" id="menuToggle" aria-label="Colapsar o expandir menu" aria-expanded="true">☰</button>
+      </div>
+      <nav class="home-nav" aria-label="Menu principal">
+        <a href="home.html" class="home-nav-link"><span class="home-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 11.5L12 4l9 7.5"/><path d="M5.5 10.5V20h13V10.5"/></svg></span><span class="home-nav-label">Inicio</span></a>
+        <a href="alertas.html" class="home-nav-link"><span class="home-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M18 8a6 6 0 10-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14 18 8z"/><path d="M10 18a2 2 0 004 0"/></svg></span><span class="home-nav-label">Alertas</span></a>
+        <a href="inventario.html" class="home-nav-link"><span class="home-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3.5 8.5h17v11h-17z"/><path d="M3.5 8.5l3-4h11l3 4"/></svg></span><span class="home-nav-label">Inventario</span></a>
+        <a href="informes.html" class="home-nav-link active"><span class="home-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V11"/><path d="M10 20V7"/><path d="M16 20V13"/><path d="M22 20V4"/></svg></span><span class="home-nav-label">Informes</span></a>
+        <a href="configuracion.html" class="home-nav-link"><span class="home-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33h-.01a1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09a1.65 1.65 0 0 0-1-1.51h-.01a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82v-.01a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09a1.65 1.65 0 0 0 1.51-1v-.01a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span class="home-nav-label">Configuración</span></a>
+      </nav>
+      <div class="home-sidebar-user">
+        <div class="home-sidebar-avatar" id="sidebarAvatar">U</div>
+        <div class="home-sidebar-user-info">
+          <span class="home-sidebar-user-name" id="sidebarUserName">Usuario</span>
+          <a href="login.html" class="home-sidebar-logout" id="sidebarLogout">Cerrar sesión</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="home-main module-main report-main">
+      <header class="report-header">
+        <div>
+          <h1 id="welcomeDesktop" data-static-title="true">Informes</h1>
+          <p class="report-subtitle">Consulta y exporta el rendimiento del periodo seleccionado.</p>
+        </div>
+        <button type="button" class="report-export-btn" id="reportExportPdfDesktop">Exportar PDF</button>
+      </header>
+
+      <section class="report-filters" aria-label="Filtros de informes">
+        <div class="report-filter-tabs">
+          <button type="button" class="report-filter-tab active" data-report-filter="week">Esta semana</button>
+          <button type="button" class="report-filter-tab" data-report-filter="month">Este mes</button>
+          <button type="button" class="report-filter-tab" data-report-filter="year">Este año</button>
+          <button type="button" class="report-filter-tab" data-report-filter="custom">Personalizado</button>
+        </div>
+        <div class="report-custom-range" id="reportCustomRangeDesktop" hidden>
+          <label class="report-date-label">Desde<input type="date" id="reportStartDateDesktop" class="cfg-modal-input" /></label>
+          <label class="report-date-label">Hasta<input type="date" id="reportEndDateDesktop" class="cfg-modal-input" /></label>
+        </div>
+      </section>
+
+      <section class="report-kpis" aria-label="Indicadores del informe">
+        <article class="report-kpi-card"><span>Merma total</span><strong id="reportWasteKgDesktop">0 kg</strong><div class="report-kpi-trend"><span id="reportWasteChangeDesktop">0% periodo anterior</span><div class="report-kpi-spark"><span id="reportWasteSparkDesktop"></span></div></div></article>
+        <article class="report-kpi-card"><span>Coste total</span><strong id="reportCostTotalDesktop">0 EUR</strong><div class="report-kpi-trend"><span id="reportCostChangeDesktop">0% periodo anterior</span><div class="report-kpi-spark"><span id="reportCostSparkDesktop"></span></div></div></article>
+        <article class="report-kpi-card"><span>CO2 emitido</span><strong id="reportCo2Desktop">0 kg</strong><div class="report-kpi-trend"><span id="reportCo2ChangeDesktop">0% periodo anterior</span><div class="report-kpi-spark"><span id="reportCo2SparkDesktop"></span></div></div></article>
+        <article class="report-kpi-card"><span>Productos retirados</span><strong id="reportRetiredCountDesktop">0</strong><div class="report-kpi-trend"><span id="reportRetiredChangeDesktop">0% periodo anterior</span><div class="report-kpi-spark"><span id="reportRetiredSparkDesktop"></span></div></div></article>
+      </section>
+
+      <section class="report-grid">
+        <section class="home-panel report-panel report-panel-wide">
+          <h2>Merma por categoría (kg)</h2>
+          <div class="report-chart" id="reportCategoryChartDesktop"></div>
+        </section>
+
+        <section class="home-panel report-panel">
+          <h2>Evolución de merma (semanal)</h2>
+          <div class="report-chart report-chart-compact" id="reportWeeklyChartDesktop"></div>
+        </section>
+
+        <section class="home-panel report-panel">
+          <h2>Estado de productos</h2>
+          <div class="report-chart report-chart-donut" id="reportOutcomeChartDesktop"></div>
+        </section>
+
+        <section class="home-panel report-panel">
+          <h2>Impacto evitado</h2>
+          <div class="report-impact-grid">
+            <article class="report-impact-card"><strong id="reportAvoidedCo2Desktop">0 kg</strong><span>kg CO2</span></article>
+            <article class="report-impact-card"><strong id="reportAvoidedFloorDesktop">0 m²</strong><span>m suelo</span></article>
+            <article class="report-impact-card"><strong id="reportAvoidedWaterDesktop">0 L</strong><span>L agua</span></article>
+            <article class="report-impact-card"><strong id="reportAvoidedEurDesktop">0 EUR</strong><span>EUR</span></article>
+          </div>
+        </section>
+
+        <section class="home-panel report-panel">
+          <h2>Top 5 productos más desperdiciados</h2>
+          <div class="report-top-list" id="reportTopWasteDesktop"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="home-mobile">
+    <header class="mobile-header">
+      <h1 id="welcomeMobile" data-static-title="true">Informes</h1>
+      <p class="report-subtitle report-subtitle-mobile">Consulta y exporta el rendimiento del periodo seleccionado.</p>
+    </header>
+
+    <section class="mobile-section">
+      <div class="report-mobile-actions">
+        <div class="report-filter-tabs">
+          <button type="button" class="report-filter-tab active" data-report-filter="week">Semana</button>
+          <button type="button" class="report-filter-tab" data-report-filter="month">Mes</button>
+          <button type="button" class="report-filter-tab" data-report-filter="year">Año</button>
+          <button type="button" class="report-filter-tab" data-report-filter="custom">Custom</button>
+        </div>
+        <button type="button" class="report-export-btn report-export-btn-mobile" id="reportExportPdfMobile">Exportar PDF</button>
+      </div>
+      <div class="report-custom-range report-custom-range-mobile" id="reportCustomRangeMobile" hidden>
+        <label class="report-date-label">Desde<input type="date" id="reportStartDateMobile" class="cfg-modal-input" /></label>
+        <label class="report-date-label">Hasta<input type="date" id="reportEndDateMobile" class="cfg-modal-input" /></label>
+      </div>
+    </section>
+
+    <section class="mobile-section">
+      <h2>Resumen</h2>
+      <div class="mobile-cards report-kpis-mobile">
+        <article class="report-kpi-card"><span>Merma total</span><strong id="reportWasteKgMobile">0 kg</strong><div class="report-kpi-trend"><span id="reportWasteChangeMobile">0% periodo anterior</span><div class="report-kpi-spark"><span id="reportWasteSparkMobile"></span></div></div></article>
+        <article class="report-kpi-card"><span>Coste total</span><strong id="reportCostTotalMobile">0 EUR</strong><div class="report-kpi-trend"><span id="reportCostChangeMobile">0% periodo anterior</span><div class="report-kpi-spark"><span id="reportCostSparkMobile"></span></div></div></article>
+        <article class="report-kpi-card"><span>CO2 emitido</span><strong id="reportCo2Mobile">0 kg</strong><div class="report-kpi-trend"><span id="reportCo2ChangeMobile">0% periodo anterior</span><div class="report-kpi-spark"><span id="reportCo2SparkMobile"></span></div></div></article>
+        <article class="report-kpi-card"><span>Productos retirados</span><strong id="reportRetiredCountMobile">0</strong><div class="report-kpi-trend"><span id="reportRetiredChangeMobile">0% periodo anterior</span><div class="report-kpi-spark"><span id="reportRetiredSparkMobile"></span></div></div></article>
+      </div>
+    </section>
+
+    <section class="mobile-section">
+      <h2>Merma por categoría</h2>
+      <div class="home-panel report-panel">
+        <div class="report-chart" id="reportCategoryChartMobile"></div>
+      </div>
+    </section>
+
+    <section class="mobile-section">
+      <h2>Evolución de merma</h2>
+      <div class="home-panel report-panel">
+        <div class="report-chart report-chart-compact" id="reportWeeklyChartMobile"></div>
+      </div>
+    </section>
+
+    <section class="mobile-section">
+      <h2>Estado de productos</h2>
+      <div class="home-panel report-panel">
+        <div class="report-chart report-chart-donut" id="reportOutcomeChartMobile"></div>
+      </div>
+    </section>
+
+    <section class="mobile-section">
+      <h2>Impacto evitado</h2>
+      <div class="mobile-cards report-impact-mobile">
+        <article class="report-impact-card"><strong id="reportAvoidedCo2Mobile">0 kg</strong><span>kg CO2</span></article>
+        <article class="report-impact-card"><strong id="reportAvoidedFloorMobile">0 m²</strong><span>m suelo</span></article>
+        <article class="report-impact-card"><strong id="reportAvoidedWaterMobile">0 L</strong><span>L agua</span></article>
+        <article class="report-impact-card"><strong id="reportAvoidedEurMobile">0 EUR</strong><span>EUR</span></article>
+      </div>
+    </section>
+
+    <section class="mobile-section">
+      <h2>Top 5 productos más desperdiciados</h2>
+      <div class="home-panel report-panel">
+        <div class="report-top-list" id="reportTopWasteMobile"></div>
+      </div>
+    </section>
+
+    <nav class="mobile-bottom-nav" aria-label="Navegacion inferior">
+      <a href="home.html"><span class="mob-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 11.5L12 4l9 7.5"/><path d="M5.5 10.5V20h13V10.5"/></svg></span><span class="mob-nav-label">Inicio</span></a>
+      <a href="alertas.html"><span class="mob-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M18 8a6 6 0 10-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14 18 8z"/><path d="M10 18a2 2 0 004 0"/></svg></span><span class="mob-nav-label">Alertas</span></a>
+      <a href="inventario.html"><span class="mob-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3.5 8.5h17v11h-17z"/><path d="M3.5 8.5l3-4h11l3 4"/></svg></span><span class="mob-nav-label">Inventario</span></a>
+      <a href="informes.html" class="active"><span class="mob-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V11"/><path d="M10 20V7"/><path d="M16 20V13"/><path d="M22 20V4"/></svg></span><span class="mob-nav-label">Informes</span></a>
+      <a href="configuracion.html"><span class="mob-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span class="mob-nav-label">Ajustes</span></a>
+    </nav>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  <script src="js/inventory.js"></script>
+</body>
+</html>

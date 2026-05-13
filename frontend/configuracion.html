@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WasteLess Insight - Configuración</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="home-page">
+  <div class="home-desktop">
+    <aside class="home-sidebar">
+      <div class="home-brand">
+        <img src="img/logo2.png" alt="WasteLess Insight" class="home-brand-logo" />
+        <button type="button" class="home-menu-toggle" id="menuToggle" aria-label="Colapsar o expandir menu" aria-expanded="true">☰</button>
+      </div>
+      <nav class="home-nav" aria-label="Menu principal">
+        <a href="home.html" class="home-nav-link"><span class="home-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 11.5L12 4l9 7.5"/><path d="M5.5 10.5V20h13V10.5"/></svg></span><span class="home-nav-label">Inicio</span></a>
+        <a href="alertas.html" class="home-nav-link"><span class="home-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M18 8a6 6 0 10-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14 18 8z"/><path d="M10 18a2 2 0 004 0"/></svg></span><span class="home-nav-label">Alertas</span></a>
+        <a href="inventario.html" class="home-nav-link"><span class="home-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3.5 8.5h17v11h-17z"/><path d="M3.5 8.5l3-4h11l3 4"/></svg></span><span class="home-nav-label">Inventario</span></a>
+        <a href="informes.html" class="home-nav-link"><span class="home-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V11"/><path d="M10 20V7"/><path d="M16 20V13"/><path d="M22 20V4"/></svg></span><span class="home-nav-label">Informes</span></a>
+        <a href="configuracion.html" class="home-nav-link active"><span class="home-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33h-.01a1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09a1.65 1.65 0 0 0-1-1.51h-.01a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82v-.01a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09a1.65 1.65 0 0 0 1.51-1v-.01a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span class="home-nav-label">Configuración</span></a>
+      </nav>
+      <div class="home-sidebar-user">
+        <div class="home-sidebar-avatar" id="sidebarAvatar">U</div>
+        <div class="home-sidebar-user-info">
+          <span class="home-sidebar-user-name" id="sidebarUserName">Usuario</span>
+          <a href="login.html" class="home-sidebar-logout" id="sidebarLogout">Cerrar sesión</a>
+        </div>
+      </div>
+    </aside>
+    <main class="home-main">
+      <header class="home-header">
+        <h1 id="welcomeDesktop" data-static-title="true">Configuración</h1>
+        <p id="todayInfoDesktop" data-prefix="Hoy es "></p>
+      </header>
+
+      <div class="cfg-grid">
+        <!-- columna izquierda -->
+        <div class="cfg-col">
+          <!-- perfil de usuario -->
+          <section class="cfg-card">
+            <div class="cfg-user-row">
+              <div class="cfg-avatar cfg-self-avatar" aria-hidden="true"></div>
+              <div class="cfg-user-info">
+                <p class="cfg-user-name cfg-user-name-val">—</p>
+                <p class="cfg-user-role">Administrador</p>
+              </div>
+              <button class="cfg-edit-btn cfg-edit-profile-btn" type="button">Editar</button>
+            </div>
+          </section>
+
+          <!-- mi comercio -->
+          <section class="cfg-card">
+            <div class="cfg-card-header">
+              <span class="cfg-card-label">MI COMERCIO</span>
+              <button class="cfg-edit-btn cfg-edit-biz-btn" type="button">Editar</button>
+            </div>
+            <p class="cfg-biz-name cfg-biz-name-val">—</p>
+            <p class="cfg-biz-addr cfg-biz-addr-val">—</p>
+          </section>
+
+          <!-- configuracion de alertas -->
+          <section class="cfg-card">
+            <div class="cfg-card-header">
+              <span class="cfg-card-label">CONFIGURACIÓN DE ALERTAS</span>
+              <button class="cfg-edit-btn cfg-edit-alerts-btn" type="button">Editar</button>
+            </div>
+            <div class="cfg-toggle-row">
+              <span>Notificaciones push</span>
+              <label class="cfg-toggle" aria-label="Activar notificaciones push">
+                <input type="checkbox" class="cfg-push-toggle" />
+                <span class="cfg-toggle-track"></span>
+              </label>
+            </div>
+            <p class="cfg-alert-threshold">Umbral de aviso: <strong><span class="cfg-threshold-val">3</span> días</strong></p>
+          </section>
+        </div>
+
+        <!-- columna derecha -->
+        <div class="cfg-col">
+          <!-- operarios -->
+          <section class="cfg-card">
+            <div class="cfg-card-header">
+              <span class="cfg-card-label">OPERARIOS</span>
+              <button class="cfg-add-btn cfg-add-op-btn" type="button">+ Añadir</button>
+            </div>
+            <div class="cfg-operators-list"></div>
+          </section>
+        </div>
+      </div>
+
+      <nav class="cfg-links" aria-label="Acciones de cuenta">
+        <a href="#" class="cfg-change-password-btn">Cambiar contraseña</a>
+        <a href="#">Política de privacidad</a>
+        <a href="#" class="cfg-logout">Cerrar sesión</a>
+      </nav>
+    </main>
+  </div>
+
+  <div class="home-mobile">
+    <header class="mobile-header">
+      <h1 id="welcomeMobile" data-static-title="true">Configuración</h1>
+      <p id="todayInfoMobile" data-prefix="Hoy es "></p>
+    </header>
+    <section class="mobile-section cfg-mobile-section">
+
+      <!-- perfil de usuario -->
+      <div class="cfg-card">
+        <div class="cfg-user-row">
+          <div class="cfg-avatar cfg-self-avatar" aria-hidden="true"></div>
+          <div class="cfg-user-info">
+            <p class="cfg-user-name cfg-user-name-val">—</p>
+            <p class="cfg-user-role">Administrador</p>
+          </div>
+          <button class="cfg-edit-btn cfg-edit-profile-btn" type="button">Editar</button>
+        </div>
+      </div>
+
+      <!-- mi comercio -->
+      <div class="cfg-card">
+        <div class="cfg-card-header">
+          <span class="cfg-card-label">MI COMERCIO</span>
+          <button class="cfg-edit-btn cfg-edit-biz-btn" type="button">Editar</button>
+        </div>
+        <p class="cfg-biz-name cfg-biz-name-val">—</p>
+        <p class="cfg-biz-addr cfg-biz-addr-val">—</p>
+      </div>
+
+      <!-- configuracion de alertas -->
+      <div class="cfg-card">
+        <div class="cfg-card-header">
+          <span class="cfg-card-label">CONFIGURACIÓN DE ALERTAS</span>
+          <button class="cfg-edit-btn cfg-edit-alerts-btn" type="button">Editar</button>
+        </div>
+        <div class="cfg-toggle-row">
+          <span>Notificaciones push</span>
+          <label class="cfg-toggle" aria-label="Activar notificaciones push">
+            <input type="checkbox" class="cfg-push-toggle" />
+            <span class="cfg-toggle-track"></span>
+          </label>
+        </div>
+        <p class="cfg-alert-threshold">Umbral de aviso: <strong><span class="cfg-threshold-val">3</span> días</strong></p>
+      </div>
+
+      <!-- operarios -->
+      <div class="cfg-card">
+        <div class="cfg-card-header">
+          <span class="cfg-card-label">OPERARIOS</span>
+          <button class="cfg-add-btn cfg-add-op-btn" type="button">+ Añadir</button>
+        </div>
+        <div class="cfg-operators-list"></div>
+      </div>
+
+      <nav class="cfg-links cfg-links-mobile" aria-label="Acciones de cuenta">
+        <a href="#" class="cfg-change-password-btn">Cambiar contraseña</a>
+        <a href="#">Política de privacidad</a>
+        <a href="#" class="cfg-logout">Cerrar sesión</a>
+      </nav>
+    </section>
+    <nav class="mobile-bottom-nav" aria-label="Navegacion inferior">
+      <a href="home.html"><span class="mob-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 11.5L12 4l9 7.5"/><path d="M5.5 10.5V20h13V10.5"/></svg></span><span class="mob-nav-label">Inicio</span></a>
+      <a href="alertas.html"><span class="mob-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M18 8a6 6 0 10-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14 18 8z"/><path d="M10 18a2 2 0 004 0"/></svg></span><span class="mob-nav-label">Alertas</span></a>
+      <a href="inventario.html"><span class="mob-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3.5 8.5h17v11h-17z"/><path d="M3.5 8.5l3-4h11l3 4"/></svg></span><span class="mob-nav-label">Inventario</span></a>
+      <a href="informes.html"><span class="mob-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V11"/><path d="M10 20V7"/><path d="M16 20V13"/><path d="M22 20V4"/></svg></span><span class="mob-nav-label">Informes</span></a>
+      <a href="configuracion.html" class="active"><span class="mob-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span class="mob-nav-label">Ajustes</span></a>
+    </nav>
+  </div>
+
+  <script src="js/inventory.js"></script>
+
+  <!-- modales de configuracion -->
+  <div class="cfg-modal" id="modalProfile" hidden role="dialog" aria-modal="true" aria-labelledby="modalProfileTitle">
+    <div class="cfg-modal-box">
+      <div class="cfg-modal-header">
+        <h3 id="modalProfileTitle">Editar perfil</h3>
+        <button class="cfg-modal-close" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="formProfile" class="cfg-modal-form">
+        <label class="cfg-modal-label">Nombre<input type="text" id="editFirstName" class="cfg-modal-input" required autofocus /></label>
+        <label class="cfg-modal-label">Apellidos<input type="text" id="editLastName" class="cfg-modal-input" /></label>
+        <label class="cfg-modal-label">Foto de perfil<input type="file" id="editProfilePhoto" class="cfg-modal-input cfg-modal-input-file" accept="image/*" /></label>
+        <img id="profilePhotoPreview" class="cfg-photo-preview" alt="Vista previa de foto de perfil" hidden />
+        <div class="cfg-modal-actions">
+          <button type="button" class="cfg-modal-cancel cfg-modal-close">Cancelar</button>
+          <button type="submit" class="cfg-modal-save">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="cfg-modal" id="modalBusiness" hidden role="dialog" aria-modal="true" aria-labelledby="modalBizTitle">
+    <div class="cfg-modal-box">
+      <div class="cfg-modal-header">
+        <h3 id="modalBizTitle">Editar comercio</h3>
+        <button class="cfg-modal-close" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="formBusiness" class="cfg-modal-form">
+        <label class="cfg-modal-label">Nombre del comercio<input type="text" id="editBizName" class="cfg-modal-input" required autofocus /></label>
+        <label class="cfg-modal-label">Dirección<input type="text" id="editBizAddr" class="cfg-modal-input" placeholder="Ej. C/ Mayor, 5, Madrid" /></label>
+        <div class="cfg-modal-actions">
+          <button type="button" class="cfg-modal-cancel cfg-modal-close">Cancelar</button>
+          <button type="submit" class="cfg-modal-save">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="cfg-modal" id="modalAlerts" hidden role="dialog" aria-modal="true" aria-labelledby="modalAlertsTitle">
+    <div class="cfg-modal-box">
+      <div class="cfg-modal-header">
+        <h3 id="modalAlertsTitle">Configurar alertas</h3>
+        <button class="cfg-modal-close" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="formAlerts" class="cfg-modal-form">
+        <label class="cfg-modal-label cfg-modal-label--row">
+          <span>Notificaciones push</span>
+          <label class="cfg-toggle" aria-label="Activar notificaciones push">
+            <input type="checkbox" id="editAlertPush" />
+            <span class="cfg-toggle-track"></span>
+          </label>
+        </label>
+        <label class="cfg-modal-label">Umbral de aviso (días)<input type="number" id="editThreshold" class="cfg-modal-input" min="1" max="30" value="3" required autofocus /></label>
+        <div class="cfg-modal-actions">
+          <button type="button" class="cfg-modal-cancel cfg-modal-close">Cancelar</button>
+          <button type="submit" class="cfg-modal-save">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="cfg-modal" id="modalOperator" hidden role="dialog" aria-modal="true" aria-labelledby="modalOpTitle">
+    <div class="cfg-modal-box">
+      <div class="cfg-modal-header">
+        <h3 id="modalOpTitle">Añadir operario</h3>
+        <button class="cfg-modal-close" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="formOperator" class="cfg-modal-form">
+        <input type="hidden" id="editOpId" />
+        <label class="cfg-modal-label">Nombre completo<input type="text" id="newOpName" class="cfg-modal-input" required autofocus placeholder="Ej. Juan Pérez" /></label>
+        <label class="cfg-modal-label">Rol
+          <select id="newOpRole" class="cfg-modal-input">
+            <option value="Operario">Operario</option>
+            <option value="Supervisor">Supervisor</option>
+            <option value="Gestor">Gestor</option>
+            <option value="Encargado">Encargado</option>
+          </select>
+        </label>
+        <label class="cfg-modal-label cfg-modal-label--row">
+          <span>Activo</span>
+          <label class="cfg-toggle" aria-label="Estado de operario">
+            <input type="checkbox" id="newOpActive" checked />
+            <span class="cfg-toggle-track"></span>
+          </label>
+        </label>
+        <div class="cfg-modal-actions">
+          <button type="button" class="cfg-modal-cancel cfg-modal-close">Cancelar</button>
+          <button type="submit" class="cfg-modal-save" id="opSubmitBtn">Añadir</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="cfg-modal" id="modalPassword" hidden role="dialog" aria-modal="true" aria-labelledby="modalPasswordTitle">
+    <div class="cfg-modal-box">
+      <div class="cfg-modal-header">
+        <h3 id="modalPasswordTitle">Cambiar contraseña</h3>
+        <button class="cfg-modal-close" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="formPassword" class="cfg-modal-form">
+        <label class="cfg-modal-label">Contraseña actual<input type="password" id="currentPassword" class="cfg-modal-input" required autocomplete="current-password" /></label>
+        <label class="cfg-modal-label">Nueva contraseña<input type="password" id="newPassword" class="cfg-modal-input" required autocomplete="new-password" placeholder="Mínimo 6 caracteres" /></label>
+        <label class="cfg-modal-label">Repetir nueva contraseña<input type="password" id="confirmNewPassword" class="cfg-modal-input" required autocomplete="new-password" /></label>
+        <p class="cfg-modal-error" id="passwordModalError" hidden></p>
+        <div class="cfg-modal-actions">
+          <button type="button" class="cfg-modal-cancel cfg-modal-close">Cancelar</button>
+          <button type="submit" class="cfg-modal-save">Cambiar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/configuracion.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WasteLess Insight — Recuperar contraseña</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="login-page">
+  <div class="page">
+    <div class="mobile-card">
+      <div class="logo-area">
+        <img src="img/logo.png" alt="WasteLess Insight" class="logo-image" />
+        <p class="logo-subtitle">Recuperación de acceso</p>
+        <h2 class="login-heading">Recuperar contraseña</h2>
+      </div>
+
+      <form class="login-form" id="recoverForm" novalidate>
+        <p class="logo-subtitle" style="margin-top:0; text-align:left;">
+          Introduce tu correo electrónico y te enviaremos un enlace para restablecer tu contraseña.
+        </p>
+
+        <div class="field-group">
+          <label for="recoverEmail" class="field-label">Correo electrónico</label>
+          <input
+            type="email"
+            id="recoverEmail"
+            name="recoverEmail"
+            class="field-input"
+            autocomplete="email"
+            required
+          />
+          <span class="field-error" id="recoverEmailError"></span>
+        </div>
+
+        <div class="error-banner" id="recoverFeedback" role="alert" aria-live="polite">
+          <span id="recoverFeedbackMsg"></span>
+        </div>
+
+        <button type="submit" class="btn-primary" id="recoverSubmitBtn">
+          <span class="btn-text">Enviar enlace</span>
+          <span class="btn-loader" id="recoverBtnLoader" aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <p class="register-link">
+        <a href="login.html">Volver a iniciar sesión</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="js/recuperar.js"></script>
+</body>
+</html>

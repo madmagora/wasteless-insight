@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>WasteLess Insight - Inicio</title>  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />	<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="home-page">
+
+	<div class="home-desktop">
+		<aside class="home-sidebar">
+			<div class="home-brand">
+				<img src="img/logo2.png" alt="WasteLess Insight" class="home-brand-logo" />
+				<button type="button" class="home-menu-toggle" id="menuToggle" aria-label="Colapsar o expandir menu" aria-expanded="true">☰</button>
+			</div>
+
+			<nav class="home-nav" aria-label="Menu principal">
+				<a href="home.html" class="home-nav-link active"><span class="home-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 11.5L12 4l9 7.5"/><path d="M5.5 10.5V20h13V10.5"/></svg></span><span class="home-nav-label">Inicio</span></a>
+				<a href="alertas.html" class="home-nav-link"><span class="home-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M18 8a6 6 0 10-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14 18 8z"/><path d="M10 18a2 2 0 004 0"/></svg></span><span class="home-nav-label">Alertas</span></a>
+				<a href="inventario.html" class="home-nav-link"><span class="home-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3.5 8.5h17v11h-17z"/><path d="M3.5 8.5l3-4h11l3 4"/></svg></span><span class="home-nav-label">Inventario</span></a>
+				<a href="informes.html" class="home-nav-link"><span class="home-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V11"/><path d="M10 20V7"/><path d="M16 20V13"/><path d="M22 20V4"/></svg></span><span class="home-nav-label">Informes</span></a>
+				<a href="configuracion.html" class="home-nav-link"><span class="home-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33h-.01a1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09a1.65 1.65 0 0 0-1-1.51h-.01a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82v-.01a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09a1.65 1.65 0 0 0 1.51-1v-.01a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span class="home-nav-label">Configuración</span></a>
+			</nav>
+			<div class="home-sidebar-user">
+				<div class="home-sidebar-avatar" id="sidebarAvatar">U</div>
+				<div class="home-sidebar-user-info">
+					<span class="home-sidebar-user-name" id="sidebarUserName">Usuario</span>
+					<a href="login.html" class="home-sidebar-logout" id="sidebarLogout">Cerrar sesión</a>
+				</div>
+			</div>
+		</aside>
+
+		<main class="home-main">
+			<div class="home-notifications" id="recentNotificationsDesktop" hidden></div>
+			<header class="home-header">
+				<h1 id="welcomeDesktop">Buenos dias, Carmen</h1>
+				<p id="todayInfoDesktop" data-prefix="">viernes, 10 de abril de 2026</p>
+			</header>
+
+			<section class="home-stats" aria-label="Resumen general">
+				<article class="home-stat alert"><strong id="kpiAlerts">0</strong><span>Alertas</span></article>
+				<article class="home-stat"><strong id="kpiStock">0</strong><span>Stock total</span></article>
+				<article class="home-stat dark"><strong id="kpiExpired">0</strong><span>Caducados</span></article>
+				<article class="home-stat"><strong id="kpiSaved">0 EUR</strong><span>Ahorrados</span><i class="fa-solid fa-euro-sign home-stat-icon" style="color:rgb(255,212,59)"></i></article>
+				<article class="home-stat"><strong id="kpiCo2">0 kg</strong><span>CO2 evitados</span><i class="fa-solid fa-smog home-stat-icon" style="color:#111312"></i></article>
+				<article class="home-stat"><strong id="kpiWater">0 L</strong><span>Agua ahorrada</span><i class="fa-solid fa-droplet home-stat-icon" style="color:rgb(116,192,252)"></i></article>
+			</section>
+
+			<div class="home-grid">
+				<section class="home-panel">
+					<h2>Productos urgentes</h2>
+					<div class="home-list" id="urgentListDesktop">
+						<article class="home-list-item">
+							<div>
+								<p class="item-title">Sin alertas por ahora</p>
+								<p class="item-sub">Todo en orden</p>
+							</div>
+							<p>-</p>
+							<p class="item-days">-</p>
+						</article>
+					</div>
+					<h3 class="home-subsection-title">En oferta</h3>
+					<div class="home-list home-list-offers" id="offerListDesktop">
+						<article class="home-list-item offer-item">
+							<div>
+								<p class="item-title">Sin productos en oferta</p>
+								<p class="item-sub">Marca un producto para verlo aqui</p>
+							</div>
+							<p class="item-offer">-</p>
+							<p class="item-days">-</p>
+						</article>
+					</div>
+				</section>
+
+				<section class="home-panel home-summary">
+					<h2>Resumen</h2>
+					<div class="summary-wrap">
+						<div class="summary-viz">
+							<p class="summary-chart-title">Merma por categoría (kg)</p>
+							<div class="summary-chart">
+								<div id="summaryChart" aria-label="Grafico resumen por categoria"></div>
+							</div>
+							<p class="summary-hint" id="summaryChartHint">Pasa el ratón por una barra para ver el detalle.</p>
+						</div>
+						<div class="summary-side">
+							<h3 class="summary-side-title">Top 5 productos más desperdiciados</h3>
+							<ol class="summary-top" id="summaryTopList">
+								<li>Sin datos aún <span>0.0 kg</span></li>
+							</ol>
+						</div>
+					</div>
+				</section>
+
+				<section class="home-panel">
+					<div class="inventory-head">
+						<h2>Inventario</h2>
+						<button type="button" class="inventory-add" aria-label="Agregar producto">+</button>
+					</div>
+					<input type="search" class="inventory-search" id="invSearchDesktop" placeholder="Buscar producto..." />
+					<div class="inventory-filters" id="invFiltersDesktop">
+						<button type="button" class="filter active" data-filter="all">Todos</button>
+						<button type="button" class="filter" data-filter="alert">En alerta</button>
+						<button type="button" class="filter" data-filter="category">Categoria</button>
+						<button type="button" class="filter" data-filter="date">Fecha</button>
+					</div>
+					<div class="inv-category-wrap" id="invCategoryWrapDesktop" hidden>
+						<select id="invCategoryDesktop" class="inv-category-select" aria-label="Seleccionar categoría">
+							<option value="">Todas las categorías</option>
+						</select>
+					</div>
+					<div class="home-list compact" id="inventoryListDesktop">
+						<article class="home-list-item">
+							<div>
+								<p class="item-title">Inventario vacio</p>
+								<p class="item-sub">Anade productos para empezar</p>
+							</div>
+							<p>0</p>
+							<p class="item-days">-</p>
+						</article>
+					</div>
+				</section>
+
+				<section class="home-panel home-recommendation">
+					<h2>Recomendacion</h2>
+					<p id="recommendationText">Todavia no hay datos suficientes para recomendar acciones.</p>
+				</section>
+
+			</div>
+		</main>
+	</div>
+
+	<div class="home-mobile">
+		<header class="mobile-header">
+			<h1 id="welcomeMobile">Buenos dias, Carmen</h1>
+			<p id="todayInfoMobile">viernes, 10 de abril de 2026</p>
+		</header>
+		<div class="home-notifications home-notifications-mobile" id="recentNotificationsMobile" hidden></div>
+
+		<section class="mobile-section">
+			<h2>Alertas activas</h2>
+			<div class="home-list" id="urgentListMobile">
+				<article class="home-list-item">
+					<div>
+						<p class="item-title">Sin alertas por ahora</p>
+						<p class="item-sub">Todo en orden</p>
+					</div>
+					<p>-</p>
+					<p class="item-days">-</p>
+				</article>
+			</div>
+			<h3 class="home-subsection-title">En oferta</h3>
+			<div class="home-list home-list-offers" id="offerListMobile">
+				<article class="home-list-item offer-item">
+					<div>
+						<p class="item-title">Sin productos en oferta</p>
+						<p class="item-sub">Marca un producto para verlo aqui</p>
+					</div>
+					<p class="item-offer">-</p>
+					<p class="item-days">-</p>
+				</article>
+			</div>
+			<a href="alertas.html" class="mobile-more">Ver todas las alertas</a>
+		</section>
+
+		<section class="mobile-section">
+			<h2>Resumen de hoy</h2>
+			<div class="mobile-cards three">
+				<article class="home-stat"><strong id="kpiMobileActive">0</strong><span>Activos</span></article>
+				<article class="home-stat alert"><strong id="kpiMobileAlerts">0</strong><span>Alertas</span></article>
+				<article class="home-stat dark"><strong id="kpiMobileExpired">0</strong><span>Caducados</span></article>
+			</div>
+		</section>
+
+		<section class="mobile-section">
+			<h2>Impacto evitado</h2>
+			<div class="mobile-cards three">
+				<article class="home-stat"><strong id="kpiMobileCo2">0</strong><span>kg CO2</span><i class="fa-solid fa-smog home-stat-icon" style="color:#111312"></i></article>
+				<article class="home-stat"><strong id="kpiMobileWater">0</strong><span>L agua</span><i class="fa-solid fa-droplet home-stat-icon" style="color:rgb(116,192,252)"></i></article>
+				<article class="home-stat"><strong id="kpiMobileSaved">0</strong><span>EUR</span><i class="fa-solid fa-euro-sign home-stat-icon" style="color:rgb(255,212,59)"></i></article>
+			</div>
+		</section>
+
+		<nav class="mobile-bottom-nav" aria-label="Navegacion inferior">
+			<a href="home.html" class="active"><span class="mob-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 11.5L12 4l9 7.5"/><path d="M5.5 10.5V20h13V10.5"/></svg></span><span class="mob-nav-label">Inicio</span></a>
+			<a href="alertas.html"><span class="mob-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M18 8a6 6 0 10-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14 18 8z"/><path d="M10 18a2 2 0 004 0"/></svg></span><span class="mob-nav-label">Alertas</span></a>
+			<a href="inventario.html"><span class="mob-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3.5 8.5h17v11h-17z"/><path d="M3.5 8.5l3-4h11l3 4"/></svg></span><span class="mob-nav-label">Inventario</span></a>
+			<a href="informes.html"><span class="mob-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V11"/><path d="M10 20V7"/><path d="M16 20V13"/><path d="M22 20V4"/></svg></span><span class="mob-nav-label">Informes</span></a>
+			<a href="configuracion.html"><span class="mob-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span class="mob-nav-label">Ajustes</span></a>
+		</nav>
+	</div>
+
+	<div class="cfg-modal" id="invAddModal" hidden role="dialog" aria-modal="true" aria-labelledby="invAddModalTitle">
+		<div class="cfg-modal-box">
+			<div class="cfg-modal-header">
+				<h3 id="invAddModalTitle">Registrar producto</h3>
+				<button class="cfg-modal-close" type="button" aria-label="Cerrar">✕</button>
+			</div>
+			<form id="invAddForm" class="cfg-modal-form">
+				<label class="cfg-modal-label">Nombre<input type="text" id="invAddName" class="cfg-modal-input" required placeholder="Ej. Yogur natural" /></label>
+				<label class="cfg-modal-label">Categoría<input type="text" id="invAddCategory" class="cfg-modal-input" required placeholder="Ej. Lácteos" /></label>
+				<label class="cfg-modal-label">Cantidad<input type="number" id="invAddQuantity" class="cfg-modal-input" min="1" value="1" required /></label>
+				<label class="cfg-modal-label">Fecha de caducidad<input type="date" id="invAddExpiry" class="cfg-modal-input" required /></label>
+				<label class="cfg-modal-label">URL imagen (opcional)<input type="url" id="invAddImageUrl" class="cfg-modal-input" placeholder="https://..." /></label>
+				<label class="cfg-modal-label">Subir imagen (opcional)<input type="file" id="invAddImageFile" class="cfg-modal-input" accept="image/*" /></label>
+				<div class="cfg-modal-actions">
+					<button type="button" class="cfg-modal-cancel cfg-modal-close">Cancelar</button>
+					<button type="submit" class="cfg-modal-save">Registrar</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<!-- modal producto urgente -->
+	<div class="cfg-modal" id="prodQuickModal" hidden role="dialog" aria-modal="true" aria-labelledby="pqmTitle">
+		<div class="pqm-box">
+			<button class="pqm-close" id="pqmClose" type="button" aria-label="Cerrar">✕</button>
+			<div class="pqm-image-wrap"><img id="pqmImage" class="pqm-image" alt="Imagen del producto" /></div>
+			<h2 class="pqm-name" id="pqmTitle">Producto</h2>
+			<span class="pqm-badge" id="pqmBadge">Urgente</span>
+			<p class="pqm-date" id="pqmDate">—</p>
+			<p class="pqm-meta" id="pqmMeta">—</p>
+			<p class="pqm-meta" id="pqmTrace">—</p>
+			<div class="pqm-metrics">
+				<div class="pqm-metric">
+					<strong id="pqmCo2">0</strong>
+					<span>kg CO₂</span>
+				</div>
+				<div class="pqm-metric">
+					<strong id="pqmWater">0</strong>
+					<span>L agua</span>
+				</div>
+				<div class="pqm-metric">
+					<strong id="pqmEur">0€</strong>
+					<span>Valor est.</span>
+				</div>
+			</div>
+			<div class="pqm-actions">
+				<button type="button" class="pqm-btn pqm-btn-view" id="pqmBtnView">Ver producto en inventario</button>
+				<button type="button" class="pqm-btn pqm-btn-offer" id="pqmBtnOffer">Poner en oferta</button>
+				<button type="button" class="pqm-btn pqm-btn-retired" id="pqmBtnRetired">Marcar como retirado</button>
+				<button type="button" class="pqm-btn pqm-btn-sold" id="pqmBtnSold">Marcar como vendido</button>
+			</div>
+		</div>
+	</div>
+
+	<div class="cfg-modal" id="pdOfferModal" hidden role="dialog" aria-modal="true" aria-labelledby="pdOfferModalTitle">
+		<div class="cfg-modal-box">
+			<div class="cfg-modal-header">
+				<h3 id="pdOfferModalTitle">Poner en oferta</h3>
+				<button class="cfg-modal-close" type="button" aria-label="Cerrar" data-close-pd-offer>✕</button>
+			</div>
+			<form id="pdOfferForm" class="cfg-modal-form">
+				<p class="pd-offer-note" id="pdOfferSuggestionText">Selecciona una recomendación o escribe tu propia oferta.</p>
+				<input type="hidden" id="pdOfferPreset" value="" />
+				<div class="pd-offer-options" id="pdOfferOptions"></div>
+				<label class="cfg-modal-label">Otra oferta (opcional)
+					<input type="text" id="pdOfferCustom" class="cfg-modal-input" placeholder="Ej. 2a unidad al 50%" />
+				</label>
+				<div class="cfg-modal-actions">
+					<button type="button" class="cfg-modal-cancel" data-close-pd-offer>Cancelar</button>
+					<button type="submit" class="cfg-modal-save">Guardar oferta</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+	<script src="js/inventory.js"></script>
+</body>
+</html>
