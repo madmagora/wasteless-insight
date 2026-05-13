@@ -1521,11 +1521,14 @@
     scannerReady: false,
     lastDetectedCode: '',
     lastDetectedAt: 0,
+    expiryAutoScanEnabled: false,
     ocrBusy: false
   };
 
   let barcodeDetectedHandler = null;
   let expiryVideoStream = null;
+  let expiryOcrTimer = null;
+  let bodyScrollLockY = 0;
 
   let summaryChartInstance = null;
   const reportChartInstances = {};
@@ -2613,6 +2616,99 @@
     if (statusEl) statusEl.textContent = message;
   }
 
+  function lockBodyScroll() {
+    bodyScrollLockY = window.scrollY || window.pageYOffset || 0;
+    document.documentElement.classList.add('modal-open');
+    document.body.classList.add('modal-open');
+    document.body.style.top = `-${bodyScrollLockY}px`;
+  }
+
+  function unlockBodyScroll() {
+    document.documentElement.classList.remove('modal-open');
+    document.body.classList.remove('modal-open');
+    document.body.style.top = '';
+    window.scrollTo(0, bodyScrollLockY);
+  }
+
+  function stopExpiryOcrLoop() {
+    if (expiryOcrTimer) {
+      clearTimeout(expiryOcrTimer);
+      expiryOcrTimer = null;
+    }
+  }
+
+  function scheduleExpiryOcrLoop(delay = 1600) {
+    stopExpiryOcrLoop();
+    if (!mobileRegisterState.expiryAutoScanEnabled || !mobileRegisterState.expiryCameraActive) return;
+    expiryOcrTimer = setTimeout(() => {
+      scanExpiryFromVideoFrame();
+    }, delay);
+  }
+
+  function buildExpiryCropCanvas(video) {
+    const sourceWidth = video.videoWidth || 1280;
+    const sourceHeight = video.videoHeight || 720;
+    const cropWidth = Math.round(sourceWidth * 0.72);
+    const cropHeight = Math.round(sourceHeight * 0.26);
+    const cropX = Math.round((sourceWidth - cropWidth) / 2);
+    const cropY = Math.round((sourceHeight - cropHeight) * 0.52);
+
+    const canvas = document.createElement('canvas');
+    canvas.width = 960;
+    canvas.height = 300;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+
+    ctx.drawImage(video, cropX, cropY, cropWidth, cropHeight, 0, 0, canvas.width, canvas.height);
+    return canvas;
+  }
+
+  async function recognizeExpiryDate(source, options = {}) {
+    const { silent = false } = options;
+    if (!window.Tesseract) {
+      if (!silent) {
+        alert('OCR no disponible. Introduce la fecha manualmente.');
+      }
+      return '';
+    }
+    if (mobileRegisterState.ocrBusy) return '';
+
+    const { expiryInput } = getInvWizardElements();
+    mobileRegisterState.ocrBusy = true;
+
+    try {
+      const result = await window.Tesseract.recognize(source, 'eng+spa');
+      const text = result?.data?.text || '';
+      const detectedDate = extractExpiryDateFromText(text);
+
+      if (!detectedDate) {
+        if (silent) {
+          setInvExpiryStatus('Buscando fecha... acércala un poco más o cambia el ángulo.');
+        } else {
+          setInvExpiryStatus('No se detectó una fecha válida. Prueba otra captura o introduce la fecha manualmente.');
+          alert('No se detectó una fecha válida. Puedes introducirla manualmente.');
+        }
+        return '';
+      }
+
+      mobileRegisterState.expiryDate = detectedDate;
+      if (expiryInput) expiryInput.value = detectedDate;
+      setInvExpiryStatus(`Fecha detectada: ${formatDateEs(detectedDate)}`);
+      renderInvWizardStep();
+      return detectedDate;
+    } catch (_) {
+      if (silent) {
+        setInvExpiryStatus('Leyendo en directo... mantén estable la fecha dentro del recuadro.');
+      } else {
+        setInvExpiryStatus('Error al leer la imagen. Puedes intentarlo de nuevo.');
+        alert('Error al procesar la imagen. Introduce la fecha manualmente.');
+      }
+      return '';
+    } finally {
+      mobileRegisterState.ocrBusy = false;
+    }
+  }
+
   function normalizeInvCategory(rawCategory, productData) {
     const collected = [];
     const pushToken = value => {
@@ -2674,18 +2770,114 @@
     return parsed.toISOString().slice(0, 10);
   }
 
+  function isoDateFromMonthYear(month, year) {
+    const mm = Number(month);
+    let yyyy = Number(year);
+    if (!mm || !yyyy) return '';
+    if (yyyy < 100) yyyy += 2000;
+    const parsed = new Date(yyyy, mm, 0);
+    if (Number.isNaN(parsed.getTime())) return '';
+    if (parsed.getFullYear() !== yyyy || (parsed.getMonth() + 1) !== mm) return '';
+    return parsed.toISOString().slice(0, 10);
+  }
+
+  function getMonthNumberFromName(rawMonth) {
+    const token = normalizeText(String(rawMonth || ''));
+    if (!token) return 0;
+
+    const monthMap = {
+      ene: 1,
+      enero: 1,
+      jan: 1,
+      january: 1,
+      feb: 2,
+      febrero: 2,
+      february: 2,
+      mar: 3,
+      marzo: 3,
+      march: 3,
+      abr: 4,
+      abril: 4,
+      apr: 4,
+      april: 4,
+      may: 5,
+      mayo: 5,
+      jun: 6,
+      junio: 6,
+      june: 6,
+      jul: 7,
+      julio: 7,
+      july: 7,
+      ago: 8,
+      agosto: 8,
+      aug: 8,
+      august: 8,
+      sep: 9,
+      sept: 9,
+      septiembre: 9,
+      september: 9,
+      set: 9,
+      oct: 10,
+      octubre: 10,
+      october: 10,
+      nov: 11,
+      noviembre: 11,
+      november: 11,
+      dic: 12,
+      diciembre: 12,
+      dec: 12,
+      december: 12
+    };
+
+    return monthMap[token] || 0;
+  }
+
   function extractExpiryDateFromText(text) {
     const source = String(text || '').replace(/\s+/g, ' ');
+    const normalized = source
+      .replace(/[|]/g, '/')
+      .replace(/[Oo]/g, '0')
+      .replace(/[Il]/g, '1');
+
     const ddmmyyyy = source.match(/(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/);
     if (ddmmyyyy) {
       const iso = isoDateFromParts(ddmmyyyy[1], ddmmyyyy[2], ddmmyyyy[3]);
       if (iso) return iso;
     }
+
     const yyyymmdd = source.match(/(\d{4})[\/.\-](\d{1,2})[\/.\-](\d{1,2})/);
     if (yyyymmdd) {
       const iso = isoDateFromParts(yyyymmdd[3], yyyymmdd[2], yyyymmdd[1]);
       if (iso) return iso;
     }
+
+    const ddMonthYyyy = normalized.match(/(\d{1,2})\s+([A-Za-zÀ-ÿ]{3,12})\s+(\d{2,4})/i);
+    if (ddMonthYyyy) {
+      const month = getMonthNumberFromName(ddMonthYyyy[2]);
+      const iso = isoDateFromParts(ddMonthYyyy[1], month, ddMonthYyyy[3]);
+      if (iso) return iso;
+    }
+
+    const monthDdYyyy = normalized.match(/([A-Za-zÀ-ÿ]{3,12})\s+(\d{1,2})\s*,?\s*(\d{2,4})/i);
+    if (monthDdYyyy) {
+      const month = getMonthNumberFromName(monthDdYyyy[1]);
+      const iso = isoDateFromParts(monthDdYyyy[2], month, monthDdYyyy[3]);
+      if (iso) return iso;
+    }
+
+    const monthYearNumeric = normalized.match(/(?:cad|cons|exp|fec|fecha|best|bb|use)?\s*:?[ ]*(\d{1,2})[\/.\-](\d{2,4})/i);
+    if (monthYearNumeric) {
+      const iso = isoDateFromMonthYear(monthYearNumeric[1], monthYearNumeric[2]);
+      if (iso) return iso;
+    }
+
+    const monthYearText = normalized.match(/([A-Za-zÀ-ÿ]{3,12})\s+(\d{2,4})/i);
+    if (monthYearText) {
+      const month = getMonthNumberFromName(monthYearText[1]);
+      const iso = isoDateFromMonthYear(month, monthYearText[2]);
+      if (iso) return iso;
+    }
+
     return '';
   }
 
@@ -2891,37 +3083,17 @@
 
   async function detectExpiryFromPhoto(file) {
     if (!file) return;
-    if (!window.Tesseract) {
-      alert('OCR no disponible. Introduce la fecha manualmente.');
-      return;
-    }
     if (mobileRegisterState.ocrBusy) return;
 
-    mobileRegisterState.ocrBusy = true;
-    const { photoBtn, expiryInput } = getInvWizardElements();
+    const { photoBtn } = getInvWizardElements();
     if (photoBtn) {
       photoBtn.disabled = true;
       photoBtn.textContent = 'Leyendo fecha...';
     }
 
     try {
-      const result = await window.Tesseract.recognize(file, 'eng+spa');
-      const text = result?.data?.text || '';
-      const detectedDate = extractExpiryDateFromText(text);
-      if (!detectedDate) {
-        setInvExpiryStatus('No se detectó una fecha válida. Prueba otra captura o introduce la fecha manualmente.');
-        alert('No se detectó una fecha válida. Puedes introducirla manualmente.');
-        return;
-      }
-      mobileRegisterState.expiryDate = detectedDate;
-      if (expiryInput) expiryInput.value = detectedDate;
-      setInvExpiryStatus(`Fecha detectada: ${formatDateEs(detectedDate)}`);
-      renderInvWizardStep();
-    } catch (_) {
-      setInvExpiryStatus('Error al leer la imagen. Puedes intentarlo de nuevo.');
-      alert('Error al procesar la imagen. Introduce la fecha manualmente.');
+      await recognizeExpiryDate(file, { silent: false });
     } finally {
-      mobileRegisterState.ocrBusy = false;
       if (photoBtn) {
         photoBtn.disabled = false;
         photoBtn.textContent = 'Leer fecha desde foto';
@@ -2929,8 +3101,51 @@
     }
   }
 
+  async function scanExpiryFromVideoFrame(forceManualCapture = false) {
+    const { expiryViewport, captureExpiryBtn } = getInvWizardElements();
+    const video = expiryViewport ? expiryViewport.querySelector('video') : null;
+    if (!video || video.readyState < 2) {
+      if (!forceManualCapture) scheduleExpiryOcrLoop(900);
+      return;
+    }
+    if (mobileRegisterState.ocrBusy) {
+      if (!forceManualCapture) scheduleExpiryOcrLoop(900);
+      return;
+    }
+    if (mobileRegisterState.expiryDate && !forceManualCapture) {
+      stopExpiryOcrLoop();
+      return;
+    }
+
+    if (forceManualCapture && captureExpiryBtn) {
+      captureExpiryBtn.disabled = true;
+      captureExpiryBtn.textContent = 'Leyendo fecha...';
+    }
+
+    try {
+      const canvas = buildExpiryCropCanvas(video);
+      if (!canvas) throw new Error('No se pudo preparar la lectura.');
+      const detectedDate = await recognizeExpiryDate(canvas, { silent: !forceManualCapture });
+      if (!detectedDate && !forceManualCapture) {
+        scheduleExpiryOcrLoop(1800);
+      }
+    } catch (_) {
+      if (forceManualCapture) {
+        setInvExpiryStatus('Error al capturar la imagen. Inténtalo de nuevo.');
+      } else {
+        scheduleExpiryOcrLoop(1500);
+      }
+    } finally {
+      if (forceManualCapture && captureExpiryBtn) {
+        captureExpiryBtn.disabled = false;
+        captureExpiryBtn.textContent = 'Capturar y leer fecha';
+      }
+    }
+  }
+
   function stopExpiryCamera() {
     const { expiryViewport } = getInvWizardElements();
+    stopExpiryOcrLoop();
     if (expiryVideoStream) {
       expiryVideoStream.getTracks().forEach(track => track.stop());
       expiryVideoStream = null;
@@ -2939,6 +3154,7 @@
     if (expiryViewport) {
       expiryViewport.innerHTML = '';
       expiryViewport.textContent = 'Apunta a la fecha de caducidad';
+      expiryViewport.classList.remove('invw-camera--ocr');
     }
     setInvExpiryStatus('Cámara detenida.');
   }
@@ -2974,10 +3190,13 @@
       video.muted = true;
       video.srcObject = stream;
       expiryViewport.appendChild(video);
+      expiryViewport.classList.add('invw-camera--ocr');
       await video.play();
 
       mobileRegisterState.expiryCameraActive = true;
-      setInvExpiryStatus('Cámara lista. Centra la fecha y pulsa "Capturar y leer fecha".');
+      mobileRegisterState.expiryAutoScanEnabled = true;
+      setInvExpiryStatus('Cámara lista. Estamos buscando la fecha automáticamente en el recuadro.');
+      scheduleExpiryOcrLoop(800);
     } catch (_) {
       stopExpiryCamera();
       setInvExpiryStatus('No se pudo acceder a la cámara. Revisa permisos o usa foto.');
@@ -2985,41 +3204,13 @@
   }
 
   async function captureExpiryFromCamera() {
-    if (mobileRegisterState.ocrBusy) return;
-    const { expiryViewport, captureExpiryBtn } = getInvWizardElements();
+    const { expiryViewport } = getInvWizardElements();
     const video = expiryViewport ? expiryViewport.querySelector('video') : null;
     if (!video) {
       setInvExpiryStatus('Primero inicia la cámara para capturar la etiqueta.');
       return;
     }
-
-    if (captureExpiryBtn) {
-      captureExpiryBtn.disabled = true;
-      captureExpiryBtn.textContent = 'Leyendo fecha...';
-    }
-
-    try {
-      const width = video.videoWidth || 1280;
-      const height = video.videoHeight || 720;
-      const canvas = document.createElement('canvas');
-      canvas.width = width;
-      canvas.height = height;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) throw new Error('No se pudo preparar la captura.');
-      ctx.drawImage(video, 0, 0, width, height);
-
-      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.92));
-      if (!blob) throw new Error('No se pudo capturar la imagen.');
-
-      await detectExpiryFromPhoto(blob);
-    } catch (_) {
-      setInvExpiryStatus('Error al capturar la imagen. Inténtalo de nuevo.');
-    } finally {
-      if (captureExpiryBtn) {
-        captureExpiryBtn.disabled = false;
-        captureExpiryBtn.textContent = 'Capturar y leer fecha';
-      }
-    }
+    await scanExpiryFromVideoFrame(true);
   }
 
   function resetInvMobileWizardState() {
@@ -3031,6 +3222,7 @@
     mobileRegisterState.quantity = 12;
     mobileRegisterState.unit = 'ud';
     mobileRegisterState.expiryCameraActive = false;
+    mobileRegisterState.expiryAutoScanEnabled = false;
     mobileRegisterState.lastDetectedCode = '';
     mobileRegisterState.lastDetectedAt = 0;
     mobileRegisterState.ocrBusy = false;
@@ -3043,6 +3235,7 @@
       return;
     }
     resetInvMobileWizardState();
+    lockBodyScroll();
     modal.hidden = false;
     renderInvWizardStep();
     if (isSecureCameraContext()) {
@@ -3057,6 +3250,7 @@
     stopBarcodeScanner();
     stopExpiryCamera();
     if (modal) modal.hidden = true;
+    unlockBodyScroll();
   }
 
   async function submitInvMobileWizard() {
@@ -3183,6 +3377,7 @@
         }
         stopBarcodeScanner();
         mobileRegisterState.step = 2;
+        mobileRegisterState.expiryDate = '';
         renderInvWizardStep();
         if (isSecureCameraContext()) {
           startExpiryCamera();
@@ -3195,6 +3390,12 @@
     if (expiryInput) {
       expiryInput.addEventListener('change', () => {
         mobileRegisterState.expiryDate = expiryInput.value;
+        if (mobileRegisterState.expiryDate) {
+          setInvExpiryStatus(`Fecha indicada manualmente: ${formatDateEs(mobileRegisterState.expiryDate)}`);
+          stopExpiryOcrLoop();
+        } else if (mobileRegisterState.expiryCameraActive) {
+          scheduleExpiryOcrLoop(800);
+        }
       });
     }
 
@@ -3255,6 +3456,7 @@
     if (editBack) {
       editBack.addEventListener('click', () => {
         mobileRegisterState.step = 2;
+        mobileRegisterState.expiryDate = '';
         renderInvWizardStep();
         if (isSecureCameraContext()) {
           startExpiryCamera();

@@ -2895,17 +2895,37 @@ html, body {
   justify-content: center;
   padding: 0;
   background: rgba(18, 24, 20, .42);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 .invw-shell {
   width: 100%;
   max-width: 390px;
   min-height: 100vh;
+  min-height: 100dvh;
+  height: 100vh;
+  height: 100dvh;
   background: var(--home-bg);
   display: flex;
   flex-direction: column;
   padding: 16px 16px 22px;
   color: var(--home-ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+html.modal-open,
+body.modal-open {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body.modal-open {
+  position: fixed;
+  inset: 0;
+  width: 100%;
 }
 
 .invw-header {
@@ -3046,6 +3066,19 @@ html, body {
   overflow: hidden;
   position: relative;
   background: #eef3ee;
+}
+
+.invw-camera--ocr::after {
+  content: '';
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 34%;
+  bottom: 34%;
+  border: 2px dashed rgba(255,255,255,.88);
+  border-radius: 12px;
+  box-shadow: 0 0 0 999px rgba(15, 24, 17, 0.18);
+  pointer-events: none;
 }
 
 .invw-camera > * {
