@@ -1,11 +1,11 @@
 const express = require('express');
 const cors = require('cors');
-const sqlite3 = require('sqlite3').verbose();
+const Database = require('better-sqlite3');
 const crypto = require('crypto');
 const path = require('path');
 
 const app = express();
-const db = new sqlite3.Database('./database.db');
+const db = new Database('./database.db');
 
 function normalizeCategory(value) {
   const raw = String(value || '').trim();
