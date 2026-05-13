@@ -46,6 +46,36 @@
       });
     }
   })();
+
+  function syncMobileBottomNavAvatar() {
+    const user = (() => {
+      try {
+        return JSON.parse(localStorage.getItem('currentUser') || 'null');
+      } catch (_) {
+        return null;
+      }
+    })();
+
+    const avatarIcons = document.querySelectorAll('.mobile-bottom-nav a[href="configuracion.html"] .mob-nav-icon');
+    avatarIcons.forEach(icon => {
+      if (!icon) return;
+
+      const photo = String(user && user.profile_photo || '').trim();
+      if (photo) {
+        icon.classList.add('has-photo');
+        icon.style.backgroundImage = `url('${photo}')`;
+        icon.setAttribute('aria-label', 'Foto de perfil');
+      } else {
+        icon.classList.remove('has-photo');
+        icon.style.backgroundImage = '';
+        icon.removeAttribute('aria-label');
+      }
+    });
+  }
+
+  window.syncMobileBottomNavAvatar = syncMobileBottomNavAvatar;
+  syncMobileBottomNavAvatar();
+
   const mobileTitle = document.getElementById('welcomeMobile');
   const todayDesktop = document.getElementById('todayInfoDesktop');
   const todayMobile = document.getElementById('todayInfoMobile');

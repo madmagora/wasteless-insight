@@ -2347,6 +2347,22 @@ html, body {
     position: relative;
   }
 
+  .mob-nav-icon.has-photo {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1.5px solid var(--home-primary);
+    background-color: #fff;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+  }
+
+  .mob-nav-icon.has-photo svg {
+    display: none;
+  }
+
   .mobile-bottom-nav .nav-alert-badge {
     top: -7px;
     right: -9px;

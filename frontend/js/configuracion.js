@@ -89,6 +89,10 @@ function hydrateConfig(user) {
       el.classList.remove('has-photo');
     }
   });
+
+  if (typeof window.syncMobileBottomNavAvatar === 'function') {
+    window.syncMobileBottomNavAvatar();
+  }
 }
 
 async function persistAlertPush(alertPush) {
@@ -273,6 +277,9 @@ document.getElementById('formProfile')?.addEventListener('submit', async e => {
     saveCurrentUser(updated);
     hydrateConfig(updated);
     closeModal('modalProfile');
+    if (typeof window.syncMobileBottomNavAvatar === 'function') {
+      window.syncMobileBottomNavAvatar();
+    }
   } catch (error) { alert(error.message || 'Error al guardar el perfil.'); }
 });
 
